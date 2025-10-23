@@ -24,7 +24,7 @@ final class TimerModel: ObservableObject {
     @Published var secondsRemaining: Int = 0
     @Published var isRunning: Bool = false
     @Published var sessionLogs: [SessionLog] = []
-    @Published var presentNoteEntry: Bool = false   // Disparar hoja de nota cuando termine trabajo
+    @Published var isShowingNoteEntry: Bool = false   // Disparar hoja de nota cuando termine trabajo
 
     // Preferencias
     @AppStorage("workDurationInMinutes") var workDurationInMinutes: Double = 25
@@ -47,7 +47,7 @@ final class TimerModel: ObservableObject {
         if hasPendingNote {
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
                 NSApp.activate(ignoringOtherApps: true)
-                self.presentNoteEntry = true
+                self.isShowingNoteEntry = true
             }
         }
     }
@@ -112,12 +112,12 @@ final class TimerModel: ObservableObject {
             NSApp.activate(ignoringOtherApps: true)
             pendingNoteDuration = minutes
             hasPendingNote = true
-            presentNoteEntry = true
+            isShowingNoteEntry = true
         } else if state == .longBreak && requireNoteAfterLongBreak {
             NSApp.activate(ignoringOtherApps: true)
             pendingNoteDuration = minutes
             hasPendingNote = true
-            presentNoteEntry = true
+            isShowingNoteEntry = true
         }
 
         // Autoiniciar siguiente sesión si está activo
@@ -142,7 +142,7 @@ final class TimerModel: ObservableObject {
         sessionLogs.insert(log, at: 0)
         saveLogs()
         hasPendingNote = false
-        presentNoteEntry = false
+        isShowingNoteEntry = false
     }
 
     func deleteLogs(at offsets: IndexSet) {

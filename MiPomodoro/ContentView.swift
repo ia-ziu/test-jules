@@ -51,7 +51,7 @@ struct ContentView: View {
             .padding(24)
             .frame(width: 420, height: 560)
         }
-        .sheet(isPresented: $timerModel.presentNoteEntry) {
+        .sheet(isPresented: $timerModel.isShowingNoteEntry) {
             NoteEntryView { text in
                 timerModel.addLog(note: text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? "Sin nota" : text)
             }
